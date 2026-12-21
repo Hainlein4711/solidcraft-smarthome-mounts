@@ -1,0 +1,424 @@
+{
+  "id": "smarthome-mounts",
+  "name": "Smart Home Mounts",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Parametric smart-home mounts: wall frames for control tablets with cable/PoE pockets, angled mmWave/PIR corner mounts, EU 60 mm / 55 mm switch-box plates, 35 mm DIN relay + lever-connector trays, and contact spacers.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-smarthome-mounts"
+  },
+  "runtime": {
+    "module": "smarthome-mounts.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.cone",
+      "solid.extrude",
+      "solid.chamfer",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.finish",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Smart Home",
+        "entries": [
+          "tablet-wall-frame",
+          "sensor-corner-mount",
+          "switch-box-plate",
+          "din-relay-wago-tray",
+          "sensor-spacer"
+        ],
+        "icon": "icons/smarthome-mounts.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "tablet-wall-frame",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Tablet Wall Frame",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Wall Frame",
+          "x-solidcraft-icon": "icons/tablet-frame.svg",
+          "properties": {
+            "preset": {
+              "type": "string",
+              "title": "Tablet size",
+              "default": "10in",
+              "x-solidcraft-section": "Device dimensions",
+              "oneOf": [
+                { "const": "8in", "title": "8 inch compact tablet (202 x 124 x 9 mm)" },
+                { "const": "10in", "title": "10 inch standard tablet (247 x 166 x 8.5 mm)" },
+                { "const": "11in", "title": "11 inch slim tablet (254 x 169 x 7 mm)" },
+                { "const": "custom", "title": "Custom dimensions" }
+              ]
+            },
+            "device_width": {
+              "type": "number",
+              "title": "Device width",
+              "unit": "mm",
+              "default": 247.0,
+              "minimum": 100.0,
+              "maximum": 400.0,
+              "x-solidcraft-visible-when": { "field": "preset", "eq": "custom" }
+            },
+            "device_height": {
+              "type": "number",
+              "title": "Device height",
+              "unit": "mm",
+              "default": 166.0,
+              "minimum": 80.0,
+              "maximum": 300.0,
+              "x-solidcraft-visible-when": { "field": "preset", "eq": "custom" }
+            },
+            "device_thickness": {
+              "type": "number",
+              "title": "Device thickness",
+              "unit": "mm",
+              "default": 8.5,
+              "minimum": 4.0,
+              "maximum": 25.0,
+              "x-solidcraft-visible-when": { "field": "preset", "eq": "custom" }
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "unit": "mm",
+              "default": 0.4,
+              "minimum": 0.1,
+              "maximum": 2.0
+            },
+            "bezel_width": {
+              "type": "number",
+              "title": "Bezel width",
+              "unit": "mm",
+              "default": 12.0,
+              "minimum": 6.0,
+              "maximum": 35.0,
+              "x-solidcraft-section": "Frame & cable"
+            },
+            "cable_exit": {
+              "type": "string",
+              "title": "Charging cable exit",
+              "default": "right",
+              "oneOf": [
+                { "const": "none", "title": "None" },
+                { "const": "left", "title": "Left edge" },
+                { "const": "right", "title": "Right edge" },
+                { "const": "bottom", "title": "Bottom edge" }
+              ]
+            },
+            "cable_slot_width": {
+              "type": "number",
+              "title": "Cable slot width",
+              "unit": "mm",
+              "default": 14.0,
+              "minimum": 6.0,
+              "maximum": 30.0,
+              "x-solidcraft-visible-when": { "not": { "field": "cable_exit", "eq": "none" } }
+            },
+            "poe_pocket": {
+              "type": "boolean",
+              "title": "Rear PoE / junction recess",
+              "default": true,
+              "x-solidcraft-section": "Wall mounting"
+            },
+            "mount_pattern": {
+              "type": "string",
+              "title": "Screw pattern",
+              "default": "eu60",
+              "oneOf": [
+                { "const": "eu60", "title": "EU 60 mm flush box" },
+                { "const": "wall4", "title": "4x corner wall screws" }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "sensor-corner-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Angled Sensor Mount",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Sensor Mount",
+          "x-solidcraft-icon": "icons/sensor-corner.svg",
+          "properties": {
+            "mount_type": {
+              "type": "string",
+              "title": "Mount style",
+              "default": "corner-90",
+              "x-solidcraft-section": "Orientation",
+              "oneOf": [
+                { "const": "corner-90", "title": "90° room corner (45° yaw)" },
+                { "const": "wall-flat", "title": "Flat wall with pan & tilt" }
+              ]
+            },
+            "tilt_deg": {
+              "type": "number",
+              "title": "Downward tilt",
+              "unit": "deg",
+              "default": 15.0,
+              "minimum": 0.0,
+              "maximum": 45.0
+            },
+            "pan_deg": {
+              "type": "number",
+              "title": "Horizontal pan",
+              "unit": "deg",
+              "default": 0.0,
+              "minimum": -45.0,
+              "maximum": 45.0,
+              "x-solidcraft-visible-when": { "field": "mount_type", "eq": "wall-flat" }
+            },
+            "device_width": {
+              "type": "number",
+              "title": "Sensor width",
+              "unit": "mm",
+              "default": 42.0,
+              "minimum": 15.0,
+              "maximum": 120.0,
+              "x-solidcraft-section": "Sensor pocket"
+            },
+            "device_height": {
+              "type": "number",
+              "title": "Sensor height",
+              "unit": "mm",
+              "default": 42.0,
+              "minimum": 15.0,
+              "maximum": 120.0
+            },
+            "device_depth": {
+              "type": "number",
+              "title": "Sensor depth",
+              "unit": "mm",
+              "default": 18.0,
+              "minimum": 8.0,
+              "maximum": 60.0
+            },
+            "front_wall": {
+              "type": "number",
+              "title": "Front wall thickness (0 = open)",
+              "unit": "mm",
+              "default": 1.2,
+              "minimum": 0.0,
+              "maximum": 4.0
+            },
+            "cable_channel": {
+              "type": "boolean",
+              "title": "Rear USB-C cable channel",
+              "default": true
+            }
+          }
+        }
+      },
+      {
+        "name": "switch-box-plate",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Wall Switch Box Adapter Plate",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Adapter Plate",
+          "x-solidcraft-icon": "icons/switch-plate.svg",
+          "properties": {
+            "box_standard": {
+              "type": "string",
+              "title": "Wall box standard",
+              "default": "eu60",
+              "x-solidcraft-section": "Box & frame",
+              "oneOf": [
+                { "const": "eu60", "title": "EU 60 mm flush box (80 x 80 mm plate)" },
+                { "const": "eu55-insert", "title": "EU 55 mm switch frame insert" },
+                { "const": "us-single", "title": "US Single-Gang (83.3 mm pitch)" }
+              ]
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Plate thickness",
+              "unit": "mm",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 12.0
+            },
+            "feature": {
+              "type": "string",
+              "title": "Center cutout / mount",
+              "default": "oled-096",
+              "x-solidcraft-section": "Center feature",
+              "oneOf": [
+                { "const": "blank", "title": "Blank cover plate" },
+                { "const": "oled-096", "title": "0.96 inch OLED window + bosses" },
+                { "const": "oled-130", "title": "1.3 inch OLED window + bosses" },
+                { "const": "vent-slots", "title": "Sensor ventilation slots" },
+                { "const": "magnet-puck", "title": "Recessed magnet pocket for wireless button" }
+              ]
+            },
+            "magnet_diameter": {
+              "type": "number",
+              "title": "Magnet diameter",
+              "unit": "mm",
+              "default": 12.0,
+              "minimum": 5.0,
+              "maximum": 30.0,
+              "x-solidcraft-visible-when": { "field": "feature", "eq": "magnet-puck" }
+            },
+            "magnet_depth": {
+              "type": "number",
+              "title": "Magnet pocket depth",
+              "unit": "mm",
+              "default": 3.0,
+              "minimum": 1.0,
+              "maximum": 8.0,
+              "x-solidcraft-visible-when": { "field": "feature", "eq": "magnet-puck" }
+            }
+          }
+        }
+      },
+      {
+        "name": "din-relay-wago-tray",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "DIN Rail Smart Relay + Terminal Tray",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create DIN Tray",
+          "x-solidcraft-icon": "icons/din-tray.svg",
+          "properties": {
+            "relay_slots": {
+              "type": "integer",
+              "title": "Relay bays",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "x-solidcraft-section": "Relay bay"
+            },
+            "relay_width": {
+              "type": "number",
+              "title": "Relay width",
+              "unit": "mm",
+              "default": 42.0,
+              "minimum": 20.0,
+              "maximum": 80.0
+            },
+            "relay_height": {
+              "type": "number",
+              "title": "Relay height",
+              "unit": "mm",
+              "default": 37.0,
+              "minimum": 20.0,
+              "maximum": 80.0
+            },
+            "relay_depth": {
+              "type": "number",
+              "title": "Relay depth",
+              "unit": "mm",
+              "default": 17.0,
+              "minimum": 10.0,
+              "maximum": 40.0
+            },
+            "wago_type": {
+              "type": "string",
+              "title": "Lever-connector bay (221-compatible)",
+              "default": "3-way",
+              "x-solidcraft-section": "Terminal block bays",
+              "oneOf": [
+                { "const": "none", "title": "None" },
+                { "const": "2-way", "title": "2-way compact lever connector" },
+                { "const": "3-way", "title": "3-way compact lever connector" },
+                { "const": "5-way", "title": "5-way compact lever connector" }
+              ]
+            },
+            "wago_count": {
+              "type": "integer",
+              "title": "Number of connector bays",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 4,
+              "x-solidcraft-visible-when": { "not": { "field": "wago_type", "eq": "none" } }
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "unit": "mm",
+              "default": 2.4,
+              "minimum": 1.6,
+              "maximum": 5.0
+            }
+          }
+        }
+      },
+      {
+        "name": "sensor-spacer",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Door / Window Sensor Spacer",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Spacer",
+          "x-solidcraft-icon": "icons/sensor-spacer.svg",
+          "properties": {
+            "length": {
+              "type": "number",
+              "title": "Length",
+              "unit": "mm",
+              "default": 45.0,
+              "minimum": 15.0,
+              "maximum": 120.0,
+              "x-solidcraft-section": "Dimensions"
+            },
+            "width": {
+              "type": "number",
+              "title": "Width",
+              "unit": "mm",
+              "default": 16.0,
+              "minimum": 8.0,
+              "maximum": 60.0
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Base height",
+              "unit": "mm",
+              "default": 8.0,
+              "minimum": 2.0,
+              "maximum": 35.0
+            },
+            "wedge_angle": {
+              "type": "number",
+              "title": "Wedge angle",
+              "unit": "deg",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 20.0
+            },
+            "mounting": {
+              "type": "string",
+              "title": "Mounting holes",
+              "default": "adhesive",
+              "oneOf": [
+                { "const": "adhesive", "title": "Solid (double-sided tape)" },
+                { "const": "countersunk", "title": "2x countersunk screw holes (3.5 mm)" }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

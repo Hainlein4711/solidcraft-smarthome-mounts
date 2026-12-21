@@ -1,0 +1,6 @@
+crate/target/
+smarthome-mounts/smarthome-mounts.wasm
+smarthome-mounts.zip
+smarthome-mounts-*.zip
+SHA256SUMS.txt
+out/

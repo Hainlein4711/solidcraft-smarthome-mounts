@@ -1,0 +1,14 @@
+{
+  "entry": "switch-box-plate",
+  "params": {
+    "box_standard": "us-single",
+    "thickness": 5.0,
+    "feature": "magnet-puck",
+    "magnet_diameter": 12.0,
+    "magnet_depth": 3.0
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "box_standard": "us-single", "feature": "magnet-puck" } }
+  }
+}

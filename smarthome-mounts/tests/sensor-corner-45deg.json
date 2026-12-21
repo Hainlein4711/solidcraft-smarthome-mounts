@@ -1,0 +1,12 @@
+{
+  "entry": "sensor-corner-mount",
+  "params": {
+    "mount_type": "corner-90",
+    "tilt_deg": 15.0,
+    "front_wall": 1.2
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "mount_type": "corner-90" } }
+  }
+}

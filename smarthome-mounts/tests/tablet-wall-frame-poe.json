@@ -1,0 +1,13 @@
+{
+  "entry": "tablet-wall-frame",
+  "params": {
+    "preset": "10in",
+    "cable_exit": "right",
+    "poe_pocket": true,
+    "mount_pattern": "eu60"
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "cable_exit": "right", "mount_pattern": "eu60" } }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "entry": "switch-box-plate",
+  "params": {
+    "box_standard": "eu60",
+    "thickness": 3.0,
+    "feature": "magnet-puck",
+    "magnet_depth": 2.8
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

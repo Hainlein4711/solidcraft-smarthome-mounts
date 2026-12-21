@@ -1,0 +1,14 @@
+{
+  "entry": "sensor-spacer",
+  "params": {
+    "length": 45.0,
+    "width": 16.0,
+    "thickness": 8.0,
+    "wedge_angle": 10.0,
+    "mounting": "countersunk"
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "wedge_angle_deg": 10.0 } }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "entry": "switch-box-plate",
+  "params": {
+    "box_standard": "eu60",
+    "feature": "oled-096"
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "box_standard": "eu60", "feature": "oled-096" } }
+  }
+}

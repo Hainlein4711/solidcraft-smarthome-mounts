@@ -1,0 +1,12 @@
+{
+  "entry": "din-relay-wago-tray",
+  "params": {
+    "relay_slots": 2,
+    "wago_type": "3-way",
+    "wago_count": 2
+  },
+  "expect": {
+    "model": { "body_count": 1 },
+    "reply": { "result": { "relay_slots": 2, "wago_type": "3-way", "wago_count": 2 } }
+  }
+}

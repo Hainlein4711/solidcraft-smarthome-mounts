@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Angled Sensor Mount</title>
+  <path d="M12 14 L34 14 L52 32 L52 50 L12 50 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="30" cy="34" r="9" fill="#328bd3" stroke="#34465b" stroke-width="2.55"/>
+</svg>
