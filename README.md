@@ -28,6 +28,10 @@ All five tools are in the **Smart Home** drop-down.
 | `din-relay-wago-tray` | **DIN Rail Smart Relay + Terminal Tray** | 35 mm EN 60715 DIN-rail carrier printed flat on `Z = 0` for 1–2 smart relays plus 1–4 221-compatible lever-connector bays. |
 | `sensor-spacer` | **Door / Window Sensor Spacer** | Rectangular or wedged (`0°–20°`) spacer block with solid adhesive base or countersunk screw holes. |
 
+## In SolidCraft
+
+![Smart Home Mounts in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | Tablet Wall Frame | Angled Sensor Mount | EU 60 mm OLED Plate |
