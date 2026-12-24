@@ -1,6 +1,6 @@
 [package]
 name = "smarthome-mounts"
-version = "0.1.0"
+version = "0.1.1"
 license = "MIT OR Apache-2.0"
 edition = "2024"
 publish = false
@@ -18,3 +18,7 @@ wit-bindgen = "0.63"
 opt-level = "s"
 lto = true
 strip = true
+
+# The function tests sample whole solids point by point.
+[profile.test]
+opt-level = 2

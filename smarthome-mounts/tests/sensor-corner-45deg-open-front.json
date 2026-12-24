@@ -1,0 +1,15 @@
+{
+  "entry": "sensor-corner-mount",
+  "params": {
+    "tilt_deg": 45,
+    "front_wall": 0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 101002.927
+      }
+    }
+  }
+}
