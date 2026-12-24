@@ -1,7 +1,7 @@
 {
   "id": "smarthome-mounts",
   "name": "Smart Home Mounts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Parametric smart-home mounts: wall frames for control tablets with cable/PoE pockets, angled mmWave/PIR corner mounts, EU 60 mm / 55 mm switch-box plates, 35 mm DIN relay + lever-connector trays, and contact spacers.",
   "capabilities": [

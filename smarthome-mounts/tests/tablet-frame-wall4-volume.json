@@ -1,0 +1,15 @@
+{
+  "entry": "tablet-wall-frame",
+  "params": {
+    "mount_pattern": "wall4",
+    "cable_exit": "bottom"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 286938.513
+      }
+    }
+  }
+}

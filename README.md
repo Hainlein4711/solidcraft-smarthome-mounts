@@ -22,8 +22,8 @@ All five tools are in the **Smart Home** drop-down.
 
 | Tool | In the Smart Home drop-down | Description |
 |---|---|---|
-| `tablet-wall-frame` | **Tablet Wall Frame** | Wall-mount frame for 8"/10"/11" or custom tablets with charging cable exit, optional rear PoE/junction recess, and EU 60 mm or 4-corner screw pattern. |
-| `sensor-corner-mount` | **Angled Sensor Mount** | 90° room-corner or flat-wall pan/tilt cradle with thin front wall for mmWave radar sensors and rear USB-C cable channel. |
+| `tablet-wall-frame` | **Tablet Wall Frame** | Wall-mount frame for 8"/10"/11" or custom tablets with charging cable exit, optional rear PoE/junction recess, and EU 60 mm or 4-corner screw pattern. Screw the frame to the wall first, then slide the tablet in from above; a lip holds it left, right and below. |
+| `sensor-corner-mount` | **Angled Sensor Mount** | 90° room-corner or flat-wall pan/tilt cradle with thin front wall for mmWave radar sensors and rear USB-C cable channel. Tilt and pan turn the sensor pocket itself. The sensor slides in from above, and two screws hold a flange above the pocket. |
 | `switch-box-plate` | **Wall Switch Box Adapter Plate** | Adapter plate for EU 60 mm flush boxes, EU 55 mm switch frames, or US Single-Gang (83.3 mm) with blank, 0.96"/1.3" OLED window, vent slots, or magnet pocket. |
 | `din-relay-wago-tray` | **DIN Rail Smart Relay + Terminal Tray** | 35 mm EN 60715 DIN-rail carrier printed flat on `Z = 0` for 1–2 smart relays plus 1–4 221-compatible lever-connector bays. |
 | `sensor-spacer` | **Door / Window Sensor Spacer** | Rectangular or wedged (`0°–20°`) spacer block with solid adhesive base or countersunk screw holes. |

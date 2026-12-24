@@ -1,6 +1,8 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
 mod common;
+#[cfg(test)]
+mod probe;
 mod din_relay_wago_tray;
 mod sensor_corner_mount;
 mod sensor_spacer;
