@@ -3,33 +3,34 @@
   "id": "smarthome-mounts",
   "name": "Smart Home Mounts",
   "kind": "plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Parametric smart-home mounts: tablet wall frames with PoE/cable channels, angled mmWave/PIR corner mounts, EU 60 mm plates, 35 mm DIN relay trays, and spacers.",
+  "summary": "Smart home mounts to print: wall frames for tablets, angled mmWave and PIR sensor mounts, plates for 60 mm wall boxes and DIN-rail relay trays.",
   "description": "README.md",
   "category": "home",
   "tags": [
-    "smarthome",
+    "smart-home",
     "home-assistant",
-    "din-rail",
-    "mmwave",
     "tablet-mount",
     "wall-mount",
+    "mmwave",
+    "sensor-mount",
+    "din-rail",
     "esp32",
     "shelly",
-    "enclosure",
-    "mounts"
+    "3d-printing"
   ],
   "permissions": [],
   "files": [
-    { "asset": "smarthome-mounts-0.1.1.zip", "role": "package" },
+    { "asset": "smarthome-mounts-0.1.2.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/tablet-wall-frame.png", "role": "image" },
     { "path": "images/sensor-corner-mount.png", "role": "image" },
     { "path": "images/switch-box-oled.png", "role": "image" },
     { "path": "images/switch-box-magnet.png", "role": "image" },
     { "path": "images/din-relay-tray.png", "role": "image" },
-    { "path": "images/sensor-spacer-wedge.png", "role": "image" }
+    { "path": "images/sensor-spacer-wedge.png", "role": "image" },
+    { "path": "images/in-app.png", "role": "image" }
   ]
 }
