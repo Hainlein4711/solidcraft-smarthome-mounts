@@ -1,6 +1,7 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
 mod common;
+mod host;
 #[cfg(test)]
 mod probe;
 mod din_relay_wago_tray;
@@ -13,12 +14,12 @@ mod tablet_wall_frame;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::{
         din_relay_wago_tray, sensor_corner_mount, sensor_spacer, switch_box_plate,
         tablet_wall_frame,
@@ -28,23 +29,28 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            common::object(&params).map_err(from_plan)?;
-            let preview = is_preview();
-            let result = match entry.as_str() {
-                "tablet-wall-frame" => run_tablet(&params, preview),
-                "sensor-corner-mount" => run_sensor_corner(&params),
-                "switch-box-plate" => run_switch_plate(&params, preview),
-                "din-relay-wago-tray" => run_din_tray(&params),
-                "sensor-spacer" => run_spacer(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        common::object(&params).map_err(from_plan)?;
+        let preview = is_preview();
+        let result = match entry {
+            "tablet-wall-frame" => run_tablet(&params, preview),
+            "sensor-corner-mount" => run_sensor_corner(&params),
+            "switch-box-plate" => run_switch_plate(&params, preview),
+            "din-relay-wago-tray" => run_din_tray(&params),
+            "sensor-spacer" => run_spacer(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn is_preview() -> bool {
