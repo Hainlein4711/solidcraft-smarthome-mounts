@@ -1,7 +1,7 @@
 {
   "id": "smarthome-mounts",
   "name": "Smart Home Mounts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Parametric smart-home mounts: wall frames for control tablets with cable/PoE pockets, angled mmWave/PIR corner mounts, EU 60 mm / 55 mm switch-box plates, 35 mm DIN relay + lever-connector trays, and contact spacers.",
   "capabilities": [
@@ -60,6 +60,7 @@
             "preset": {
               "type": "string",
               "title": "Tablet size",
+              "description": "Size of the tablet. Choose Custom dimensions to enter your own.",
               "default": "10in",
               "x-solidcraft-section": "Device dimensions",
               "oneOf": [
@@ -72,6 +73,7 @@
             "device_width": {
               "type": "number",
               "title": "Device width",
+              "description": "Measured width of the tablet as it hangs on the wall.",
               "unit": "mm",
               "default": 247.0,
               "minimum": 100.0,
@@ -81,6 +83,7 @@
             "device_height": {
               "type": "number",
               "title": "Device height",
+              "description": "Measured height of the tablet as it hangs on the wall.",
               "unit": "mm",
               "default": 166.0,
               "minimum": 80.0,
@@ -90,6 +93,7 @@
             "device_thickness": {
               "type": "number",
               "title": "Device thickness",
+              "description": "Measured thickness of the tablet, including a case if it stays on.",
               "unit": "mm",
               "default": 8.5,
               "minimum": 4.0,
@@ -99,6 +103,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play on each side of the tablet. Raise it if the tablet is hard to slide in.",
               "unit": "mm",
               "default": 0.4,
               "minimum": 0.1,
@@ -107,6 +112,7 @@
             "bezel_width": {
               "type": "number",
               "title": "Bezel width",
+              "description": "Width of the frame around the tablet.",
               "unit": "mm",
               "default": 12.0,
               "minimum": 6.0,
@@ -116,6 +122,7 @@
             "cable_exit": {
               "type": "string",
               "title": "Charging cable exit",
+              "description": "Side on which the charging cable leaves the frame.",
               "default": "right",
               "oneOf": [
                 { "const": "none", "title": "None" },
@@ -127,6 +134,7 @@
             "cable_slot_width": {
               "type": "number",
               "title": "Cable slot width",
+              "description": "Width of the cable opening. The plug must fit through.",
               "unit": "mm",
               "default": 14.0,
               "minimum": 6.0,
@@ -136,12 +144,14 @@
             "poe_pocket": {
               "type": "boolean",
               "title": "Rear PoE / junction recess",
+              "description": "Adds a 48 mm square opening in the back for cables and connectors in the wall.",
               "default": true,
               "x-solidcraft-section": "Wall mounting"
             },
             "mount_pattern": {
               "type": "string",
               "title": "Screw pattern",
+              "description": "Two screws for a 60 mm flush box, or four screws near the corners.",
               "default": "eu60",
               "oneOf": [
                 { "const": "eu60", "title": "EU 60 mm flush box" },
@@ -165,6 +175,7 @@
             "mount_type": {
               "type": "string",
               "title": "Mount style",
+              "description": "Corner mount faces the middle of the room. The wall mount can be turned to the side.",
               "default": "corner-90",
               "x-solidcraft-section": "Orientation",
               "oneOf": [
@@ -175,6 +186,7 @@
             "tilt_deg": {
               "type": "number",
               "title": "Downward tilt",
+              "description": "How far the sensor looks down.",
               "unit": "deg",
               "default": 15.0,
               "minimum": 0.0,
@@ -183,6 +195,7 @@
             "pan_deg": {
               "type": "number",
               "title": "Horizontal pan",
+              "description": "How far the sensor looks to the side. 0 looks straight into the room.",
               "unit": "deg",
               "default": 0.0,
               "minimum": -45.0,
@@ -192,6 +205,7 @@
             "device_width": {
               "type": "number",
               "title": "Sensor width",
+              "description": "Measured width of the sensor. A little play is added.",
               "unit": "mm",
               "default": 42.0,
               "minimum": 15.0,
@@ -201,6 +215,7 @@
             "device_height": {
               "type": "number",
               "title": "Sensor height",
+              "description": "Measured height of the sensor. A little play is added.",
               "unit": "mm",
               "default": 42.0,
               "minimum": 15.0,
@@ -209,6 +224,7 @@
             "device_depth": {
               "type": "number",
               "title": "Sensor depth",
+              "description": "Measured depth of the sensor from front to back. A little play is added.",
               "unit": "mm",
               "default": 18.0,
               "minimum": 8.0,
@@ -217,6 +233,7 @@
             "front_wall": {
               "type": "number",
               "title": "Front wall thickness (0 = open)",
+              "description": "Thickness of the wall in front of the sensor. 0 leaves the front open, with a narrow frame that holds the sensor.",
               "unit": "mm",
               "default": 1.2,
               "minimum": 0.0,
@@ -225,6 +242,7 @@
             "cable_channel": {
               "type": "boolean",
               "title": "Rear USB-C cable channel",
+              "description": "Adds a channel for the cable from the sensor back to the wall.",
               "default": true
             }
           }
@@ -244,6 +262,7 @@
             "box_standard": {
               "type": "string",
               "title": "Wall box standard",
+              "description": "The wall box or switch frame the plate goes on. It sets the size and the screw holes.",
               "default": "eu60",
               "x-solidcraft-section": "Box & frame",
               "oneOf": [
@@ -255,6 +274,7 @@
             "thickness": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate.",
               "unit": "mm",
               "default": 4.0,
               "minimum": 2.0,
@@ -263,6 +283,7 @@
             "feature": {
               "type": "string",
               "title": "Center cutout / mount",
+              "description": "What goes in the middle of the plate: nothing, a display window, air slots or a pocket for a magnet.",
               "default": "oled-096",
               "x-solidcraft-section": "Center feature",
               "oneOf": [
@@ -276,6 +297,7 @@
             "magnet_diameter": {
               "type": "number",
               "title": "Magnet diameter",
+              "description": "Diameter of the magnet. A little play is added.",
               "unit": "mm",
               "default": 12.0,
               "minimum": 5.0,
@@ -285,6 +307,7 @@
             "magnet_depth": {
               "type": "number",
               "title": "Magnet pocket depth",
+              "description": "Depth of the pocket. At least 0.6 mm of the plate must remain.",
               "unit": "mm",
               "default": 3.0,
               "minimum": 1.0,
@@ -308,6 +331,7 @@
             "relay_slots": {
               "type": "integer",
               "title": "Relay bays",
+              "description": "Number of relays side by side.",
               "default": 1,
               "minimum": 1,
               "maximum": 2,
@@ -316,6 +340,7 @@
             "relay_width": {
               "type": "number",
               "title": "Relay width",
+              "description": "Free width of each relay bay. Measure the relay and add a little play.",
               "unit": "mm",
               "default": 42.0,
               "minimum": 20.0,
@@ -324,6 +349,7 @@
             "relay_height": {
               "type": "number",
               "title": "Relay height",
+              "description": "Free height of each relay bay. Measure the relay and add a little play.",
               "unit": "mm",
               "default": 37.0,
               "minimum": 20.0,
@@ -332,6 +358,7 @@
             "relay_depth": {
               "type": "number",
               "title": "Relay depth",
+              "description": "Free depth of each relay bay. Measure the relay and add a little play.",
               "unit": "mm",
               "default": 17.0,
               "minimum": 10.0,
@@ -340,6 +367,7 @@
             "wago_type": {
               "type": "string",
               "title": "Lever-connector bay (221-compatible)",
+              "description": "Size of the lever connectors. None leaves their bays out.",
               "default": "3-way",
               "x-solidcraft-section": "Terminal block bays",
               "oneOf": [
@@ -352,6 +380,7 @@
             "wago_count": {
               "type": "integer",
               "title": "Number of connector bays",
+              "description": "Number of lever connectors side by side.",
               "default": 2,
               "minimum": 1,
               "maximum": 4,
@@ -360,6 +389,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls between and around the bays.",
               "unit": "mm",
               "default": 2.4,
               "minimum": 1.6,
@@ -382,6 +412,7 @@
             "length": {
               "type": "number",
               "title": "Length",
+              "description": "Size of the spacer along the slope.",
               "unit": "mm",
               "default": 45.0,
               "minimum": 15.0,
@@ -391,6 +422,7 @@
             "width": {
               "type": "number",
               "title": "Width",
+              "description": "Size of the spacer across the slope.",
               "unit": "mm",
               "default": 16.0,
               "minimum": 8.0,
@@ -399,6 +431,7 @@
             "thickness": {
               "type": "number",
               "title": "Base height",
+              "description": "Height of the spacer. With a wedge angle, this is the height at the low end.",
               "unit": "mm",
               "default": 8.0,
               "minimum": 2.0,
@@ -407,6 +440,7 @@
             "wedge_angle": {
               "type": "number",
               "title": "Wedge angle",
+              "description": "How much the top slopes. 0 makes it flat.",
               "unit": "deg",
               "default": 0.0,
               "minimum": 0.0,
@@ -415,6 +449,7 @@
             "mounting": {
               "type": "string",
               "title": "Mounting holes",
+              "description": "Solid for tape, or two countersunk holes for screws.",
               "default": "adhesive",
               "oneOf": [
                 { "const": "adhesive", "title": "Solid (double-sided tape)" },
